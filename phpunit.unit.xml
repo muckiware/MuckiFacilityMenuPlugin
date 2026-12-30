@@ -6,6 +6,7 @@
     <testsuites>
         <testsuite name="MuckiFacilityMenu Unit Tests">
             <file>tests/MuckiFacilityMenuPluginTest.php</file>
+            <file>tests/MenuEntriesAdministrationTest.php</file>
         </testsuite>
     </testsuites>
 </phpunit>

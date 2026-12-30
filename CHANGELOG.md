@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 ### Added
+- Sub entry "SSH Connections" in the "Facility" menu. It opens the matching tab of the backup
+  repository module of `MuckiFacilityPlugin` (from version 0.15.0, external repository locations)
+  and requires the `muwa_backup_repository.viewer` privilege. The overview page got a card for SSH
+  connections (purpose, host key confirmation, key sources, choosing SSH/SFTP as repository
+  location), and the workflow step "connections" mentions SSH connections. Texts in de-DE and en-GB.
 - Sub entries "Database Connections" and "S3 Connections" in the "Facility" menu. They open the
   matching tabs of the backup repository module of `MuckiFacilityPlugin` and require the
   `muwa_backup_repository.viewer` privilege. Both tabs only exist in `MuckiFacilityPlugin`
