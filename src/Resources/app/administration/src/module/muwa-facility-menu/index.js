@@ -70,6 +70,16 @@ Shopware.Module.register('muwa-facility-menu', {
             parent: 'muwa-facility',
             position: 40,
             privilege: 'muwa_backup_repository.viewer'
+        },
+        {
+            id: 'muwa-facility-ssh-connection',
+            label: 'muwa-facility-menu.navigation.sshConnections',
+            color: '#ff9800',
+            path: 'muwa.backup.repository.index',
+            params: { tab: 'sshConnectionList' },
+            parent: 'muwa-facility',
+            position: 50,
+            privilege: 'muwa_backup_repository.viewer'
         }
     ]
 });

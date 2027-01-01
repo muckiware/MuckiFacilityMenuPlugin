@@ -25,6 +25,11 @@ Shopware.Component.register('muwa-facility-menu-index', {
                     key: 's3Connections',
                     items: ['purpose', 'target', 'worker', 'safeguards'],
                     route: { name: 'muwa.backup.repository.index', params: { tab: 's3ConnectionList' } }
+                },
+                {
+                    key: 'sshConnections',
+                    items: ['purpose', 'hostKey', 'key', 'target'],
+                    route: { name: 'muwa.backup.repository.index', params: { tab: 'sshConnectionList' } }
                 }
             ];
         },

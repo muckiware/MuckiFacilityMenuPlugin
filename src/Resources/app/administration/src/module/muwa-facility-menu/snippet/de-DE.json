@@ -10,6 +10,7 @@
       "backupRepositories": "Backup Repositories",
       "databaseConnections": "Datenbankverbindungen",
       "s3Connections": "S3-Verbindungen",
+      "sshConnections": "SSH-Verbindungen",
       "repositoriesOverview": "Überblick"
     },
     "index": {
@@ -19,7 +20,7 @@
         "text": "Facility sichert eine Datenbank sowie ausgewählte Dateien und Ordner in verschlüsselte Backup Repositories. Grundlage ist das Backup-Tool restic. Aus den Backups entstehen Snapshots, die du jederzeit wiederherstellen kannst. Auf Wunsch wird jedes Repository zusätzlich als externe Kopie in einen S3-Bucket gespiegelt.",
         "workflowTitle": "Typischer Ablauf",
         "workflow": {
-          "connections": "Optional: Datenbankverbindung anlegen, wenn nicht die Standarddatenbank, sondern eine andere Datenbank gesichert werden soll. Für eine externe Kopie zusätzlich eine S3-Verbindung anlegen.",
+          "connections": "Optional: Datenbankverbindung anlegen, wenn nicht die Standarddatenbank, sondern eine andere Datenbank gesichert werden soll. Für eine externe Kopie zusätzlich eine S3-Verbindung anlegen, für ein Repository auf einem anderen Server eine SSH-Verbindung.",
           "repository": "Backup Repository anlegen oder ein vorhandenes restic-Repository übernehmen. Dabei Repository-Pfad, Passwort, Restore-Pfad, Datenbank-Dump-Typ und die zu sichernden Pfade festlegen.",
           "backup": "Backup manuell über „Backup starten“ auslösen oder im Tab „Zeitplan“ automatisch per Cron-Ausdruck ausführen lassen.",
           "check": "Ergebnis prüfen: In den Tabs „Checks“, „Snapshots“ und „Repository Status“ siehst du, ob das Backup fehlerfrei war und wie groß das Repository ist.",
@@ -53,6 +54,15 @@
           "target": "In der Backup-Konfiguration im Tab „Configuration“ unter „S3-Spiegelung“ Verbindung, Bucket und optionales Präfix als Spiegelziel speichern.",
           "worker": "Die Spiegelung läuft als eigene Hintergrundaufgabe und braucht einen laufenden Message-Worker. Die erste Spiegelung eines großen Repositories kann mehrere Stunden dauern.",
           "safeguards": "Für jedes Repository einen eigenen Bucket oder ein eigenes Präfix nutzen: Die Spiegelung löscht dort, was lokal nicht mehr existiert."
+        }
+      },
+      "sshConnections": {
+        "text": "Über eine SSH-Verbindung kann ein Backup Repository statt auf der lokalen Platte auf einem anderen Server liegen (restic über SFTP). So lässt sich zusammen mit einem lokalen Repository und der S3-Spiegelung eine 3-2-1-Sicherung aufbauen.",
+        "items": {
+          "purpose": "Verbindung mit Name, Host, Port, Benutzer und privatem Schlüssel anlegen. Der Schlüssel darf keine Passphrase haben und wird nie an die Administration zurückgegeben.",
+          "hostKey": "Mit „Host-Key abrufen“ den Fingerprint des Servers anzeigen und bestätigen. Danach werden nur noch Verbindungen zu genau diesem Server akzeptiert; mit „Verbindung prüfen“ den Zugang testen.",
+          "key": "Der Schlüssel kann verschlüsselt gespeichert oder aus einer Umgebungsvariable (MUWA_SSH_…) bzw. einer Datei unter var/secrets/ gelesen werden. Ändern sich Host, Port oder Benutzer, müssen Schlüssel und Host-Key neu angegeben werden.",
+          "target": "Beim Anlegen oder Übernehmen eines Backup Repositories als Speicherort „SSH/SFTP-Server“ wählen und Verbindung und Pfad auf dem Server angeben. Externe Repositories werden nicht zusätzlich nach S3 gespiegelt."
         }
       },
       "notes": {

@@ -10,6 +10,7 @@
       "backupRepositories": "Backup Repositories",
       "databaseConnections": "Database Connections",
       "s3Connections": "S3 Connections",
+      "sshConnections": "SSH connections",
       "repositoriesOverview": "Overview"
     },
     "index": {
@@ -19,7 +20,7 @@
         "text": "Facility backs up a database as well as selected files and folders into encrypted backup repositories, based on the backup tool restic. Every backup creates snapshots that you can restore at any time. Optionally, each repository is also mirrored to an S3 bucket as an off-site copy.",
         "workflowTitle": "Typical workflow",
         "workflow": {
-          "connections": "Optional: create a database connection if a database other than the default database should be backed up. For an off-site copy, also create an S3 connection.",
+          "connections": "Optional: create a database connection if a database other than the default database should be backed up. For an off-site copy, also create an S3 connection; for a repository on another server, an SSH connection.",
           "repository": "Create a backup repository or take over an existing restic repository. Set the repository path, password, restore path, database dump type and the paths to back up.",
           "backup": "Start a backup manually with \"Start backup\" or run it automatically with a cron expression in the \"Schedule\" tab.",
           "check": "Check the result: the \"Checks\", \"Snapshots\" and \"Repository status\" tabs show whether the backup succeeded and how large the repository is.",
@@ -53,6 +54,15 @@
           "target": "In the backup configuration, tab \"Configuration\", section \"S3 mirror\", save the connection, bucket and an optional prefix as the mirror target.",
           "worker": "The mirror runs as a separate background task and needs a running message worker. The first mirror of a large repository may take several hours.",
           "safeguards": "Use a dedicated bucket or prefix for each repository: the mirror deletes everything there that no longer exists locally."
+        }
+      },
+      "sshConnections": {
+        "text": "With an SSH connection a backup repository can live on another server instead of the local disk (restic via SFTP). Together with a local repository and the S3 mirror this allows a 3-2-1 backup.",
+        "items": {
+          "purpose": "Create a connection with name, host, port, user and private key. The key must not have a passphrase and is never returned to the administration.",
+          "hostKey": "Use “Fetch host key” to show and confirm the server's fingerprint. From then on only connections to exactly this server are accepted; use “Test connection” to check access.",
+          "key": "The key can be stored encrypted or read from an environment variable (MUWA_SSH_…) or a file below var/secrets/. If host, port or user change, key and host key must be entered again.",
+          "target": "When creating or taking over a backup repository, choose “SSH/SFTP server” as location and enter the connection and the path on the server. External repositories are not additionally mirrored to S3."
         }
       },
       "notes": {
